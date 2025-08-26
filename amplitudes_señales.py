@@ -40,14 +40,18 @@ for archivo in files_300_150[1:-3]:
     amplitud_300_150.append(abs(popt[0])*1e3)
     
     fig,ax = plt.subplots(figsize=(8,4),constrained_layout=True)
-    plt.plot(t,ch1)
+    plt.plot(t,ch1,'.-',alpha=0.8)
     plt.plot(t,sinusoidal(t,*popt),lw=2)
     plt.xlim(0,5/popt[1])
-    plt.ylim(-21.5*popt[0],21.5*popt[0])
+    plt.ylim(-2*popt[0],2*popt[0])
     plt.title(f"Ajuste {os.path.split(archivo)[-1][:-4]}\nAmplitud={popt[0]*1e3:.2f} mV")
     plt.grid()
     plt.xlabel("Tiempo [s]")
     plt.ylabel("Voltaje [mV]")
+    subdirectorio='graficos_300_150'
+    if not os.path.exists(subdirectorio):
+        os.makedirs(subdirectorio)
+    plt.savefig(os.path.join(subdirectorio,os.path.split(archivo)[-1][:-4]+'.png'),dpi=300)    
     plt.show()
 print(f'Amplitud 300 kHz 150 dA: {ufloat(np.mean(amplitud_300_150),np.std(amplitud_300_150)):.2f} mV\n','-'*60)
 
@@ -66,13 +70,18 @@ for archivo in files_300_125[1:-4]:
     amplitud_300_125.append(abs(popt[0])*1e3)
     
     fig,ax = plt.subplots(figsize=(8,4),constrained_layout=True)
-    plt.plot(t,ch1)
+    plt.plot(t,ch1,'.-',alpha=0.8)
     plt.plot(t,sinusoidal(t,*popt),lw=2)
     plt.xlim(0,5/popt[1])
+    plt.ylim(-2*popt[0],2*popt[0])
     plt.title(f"Ajuste {os.path.split(archivo)[-1][:-4]}\nAmplitud={popt[0]*1e3:.2f} mV")
     plt.grid()
     plt.xlabel("Tiempo [s]")
     plt.ylabel("Voltaje [mV]")
+    subdirectorio='graficos_300_125'
+    if not os.path.exists(subdirectorio):
+        os.makedirs(subdirectorio)
+    plt.savefig(os.path.join(subdirectorio,os.path.split(archivo)[-1][:-4]+'.png'),dpi=300)
     plt.show()
 print(f'Amplitud 300 kHz 125 dA: {ufloat(np.mean(amplitud_300_125),np.std(amplitud_300_125)):.2f} mV\n','-'*60)
 
@@ -91,13 +100,18 @@ for archivo in files_300_100[1:-4]:
     amplitud_300_100.append(abs(popt[0])*1e3)
     
     fig,ax = plt.subplots(figsize=(8,4),constrained_layout=True)
-    plt.plot(t,ch1)
+    plt.plot(t,ch1,'.-',alpha=0.8)
     plt.plot(t,sinusoidal(t,*popt),lw=2)
     plt.xlim(0,5/popt[1])
+    plt.ylim(-2*popt[0],2*popt[0])
     plt.title(f"Ajuste {os.path.split(archivo)[-1][:-4]}\nAmplitud={popt[0]*1e3:.2f} mV")
     plt.grid()
     plt.xlabel("Tiempo [s]")
     plt.ylabel("Voltaje [mV]")
+    subdirectorio='graficos_300_100'
+    if not os.path.exists(subdirectorio):
+        os.makedirs(subdirectorio)
+    plt.savefig(os.path.join(subdirectorio,os.path.split(archivo)[-1][:-4]+'.png'),dpi=300)
     plt.show()
 print(f'Amplitud 300 kHz 100 dA: {ufloat(np.mean(amplitud_300_100),np.std(amplitud_300_100)):.2f} mV\n','-'*60)  
 #%% 135 150
@@ -115,13 +129,18 @@ for archivo in files_135_150[1:-3]:
     amplitud_135_150.append(abs(popt[0])*1e3)
     
     fig,ax = plt.subplots(figsize=(8,4),constrained_layout=True)
-    plt.plot(t,ch1)
+    plt.plot(t,ch1,'.-',alpha=0.8)
     plt.plot(t,sinusoidal(t,*popt),lw=2)
     plt.xlim(0,5/popt[1])
+    plt.ylim(-2*popt[0],2*popt[0])
     plt.title(f"Ajuste {os.path.split(archivo)[-1][:-4]}\nAmplitud={popt[0]*1e3:.2f} mV")
     plt.grid()
     plt.xlabel("Tiempo [s]")
     plt.ylabel("Voltaje [mV]")
+    subdirectorio='graficos_135_150'
+    if not os.path.exists(subdirectorio):
+        os.makedirs(subdirectorio)
+    plt.savefig(os.path.join(subdirectorio,os.path.split(archivo)[-1][:-4]+'.png'),dpi=300)
     plt.show()
 print(f'Amplitud 135 kHz 150 dA: {ufloat(np.mean(amplitud_135_150),np.std(amplitud_135_150)):.2f} mV\n','-'*60)
 #%% 135 125
@@ -139,13 +158,18 @@ for archivo in files_135_125[1:-4]:
     amplitud_135_125.append(abs(popt[0])*1e3)
     
     fig,ax = plt.subplots(figsize=(8,4),constrained_layout=True)
-    plt.plot(t,ch1)
+    plt.plot(t,ch1,'.-',alpha=0.8)
     plt.plot(t,sinusoidal(t,*popt),lw=2)
     plt.xlim(0,5/popt[1])
+    plt.ylim(-2*popt[0],2*popt[0])
     plt.title(f"Ajuste {os.path.split(archivo)[-1][:-4]}\nAmplitud={popt[0]*1e3:.2f} mV")
     plt.grid()
     plt.xlabel("Tiempo [s]")
     plt.ylabel("Voltaje [mV]")
+    subdirectorio='graficos_135_125'
+    if not os.path.exists(subdirectorio):
+        os.makedirs(subdirectorio)
+    plt.savefig(os.path.join(subdirectorio,os.path.split(archivo)[-1][:-4]+'.png'),dpi=300)
     plt.show()
 print(f'Amplitud 135 kHz 125 dA: {ufloat(np.mean(amplitud_135_125),np.std(amplitud_135_125)):.2f} mV\n','-'*60)
 #%% 135 100
@@ -163,12 +187,19 @@ for archivo in files_135_100[1:-4]:
     amplitud_135_100.append(abs(popt[0])*1e3)
     
     fig,ax = plt.subplots(figsize=(8,4),constrained_layout=True)
-    plt.plot(t,ch1)
+    plt.plot(t,ch1,'.-',alpha=0.8)
     plt.plot(t,sinusoidal(t,*popt),lw=2)
     plt.xlim(0,5/popt[1])
+    plt.ylim(-2*popt[0],2*popt[0])
     plt.title(f"Ajuste {os.path.split(archivo)[-1][:-4]}\nAmplitud={popt[0]*1e3:.2f} mV")
     plt.grid()
     plt.xlabel("Tiempo [s]")
     plt.ylabel("Voltaje [mV]")
+    subdirectorio='graficos_135_100'
+    if not os.path.exists(subdirectorio):
+        os.makedirs(subdirectorio)
+    plt.savefig(os.path.join(subdirectorio,os.path.split(archivo)[-1][:-4]+'.png'),dpi=300)
     plt.show()    
 print(f'Amplitud 135 kHz 100 dA: {ufloat(np.mean(amplitud_135_100),np.std(amplitud_135_100)):.2f} mV\n','-'*60)    
+
+# %%
